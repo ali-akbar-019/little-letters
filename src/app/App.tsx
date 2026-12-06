@@ -2,6 +2,7 @@ import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Shell } from './Shell';
 import { TitlePage } from '../pages/TitlePage';
 import { VillagePage } from '../pages/VillagePage';
+import { LocationPage } from '../pages/LocationPage';
 import { PostOfficePage } from '../pages/PostOfficePage';
 import { JournalPage } from '../pages/JournalPage';
 import { KeepsakesPage } from '../pages/KeepsakesPage';
@@ -14,6 +15,7 @@ export function App() {
         <Route path="/" element={<TitlePage />} />
         <Route element={<Shell />}>
           <Route path="/village" element={<VillagePage />} />
+          <Route path="/village/:locationId" element={<LocationPage />} />
           <Route path="/post-office" element={<PostOfficePage />} />
           <Route path="/journal" element={<JournalPage />} />
           <Route path="/keepsakes" element={<KeepsakesPage />} />

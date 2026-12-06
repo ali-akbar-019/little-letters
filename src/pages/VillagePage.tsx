@@ -1,16 +1,11 @@
-import { SceneImage } from '../components/SceneImage';
+import { VillageExplorer } from '../features/village/VillageExplorer';
 
 export function VillagePage() {
   return (
     <div className="page page--wide">
       <h1>The village</h1>
-      <p className="lede">A handful of cottages, a fountain square and a footbridge over the stream.</p>
-      <SceneImage
-        src="backgrounds/village-map.webp"
-        alt="Illustrated map of the village: a bakery, a bookshop, the post office, a fountain square and a riverside inn with a footbridge"
-        className="map"
-        eager
-      />
+      <p className="lede">Choose a place to visit. Doors that are still closed will tell you how to open them.</p>
+      <VillageExplorer />
     </div>
   );
 }

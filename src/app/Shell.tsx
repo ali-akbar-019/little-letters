@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
+import { findLocation } from '../content/locations';
 
 export const PRIMARY_NAV = [
   { to: '/village', label: 'Village' },
@@ -15,8 +16,9 @@ export function Shell() {
   const first = useRef(true);
 
   useEffect(() => {
-    const current = PRIMARY_NAV.find((n) => n.to === pathname);
-    document.title = current ? `${current.label} · Little Letters` : 'Little Letters';
+    const place = pathname.startsWith('/village/') ? findLocation(pathname.split('/')[2]) : undefined;
+    const current = place?.name ?? PRIMARY_NAV.find((n) => n.to === pathname)?.label;
+    document.title = current ? `${current} · Little Letters` : 'Little Letters';
     if (first.current) {
       first.current = false;
       return;
