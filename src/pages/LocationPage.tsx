@@ -3,15 +3,17 @@ import { Link, useParams } from 'react-router-dom';
 import { SceneImage } from '../components/SceneImage';
 import { EmptyState } from '../components/EmptyState';
 import { findLocation } from '../content/locations';
+import { BagSection } from '../features/letters/BagSection';
+import { findVillager } from '../content/villagers';
 import { useGame, visitLocation } from '../lib/store';
 import { isUnlocked } from '../lib/story';
 import '../features/village/village.css';
 
 export function LocationPage() {
   const { locationId } = useParams();
-  const { flags } = useGame();
+  const game = useGame();
   const loc = findLocation(locationId);
-  const open = !!loc && isUnlocked(loc.unlock, flags);
+  const open = !!loc && isUnlocked(loc.unlock, game);
 
   useEffect(() => {
     if (loc && open) visitLocation(loc.id);
@@ -44,6 +46,15 @@ export function LocationPage() {
       <h1>{loc.name}</h1>
       <p className="lede">{loc.description}</p>
       <SceneImage src={loc.backgroundSrc} alt={loc.backgroundAlt} className="banner location-hero" eager />
+      {loc.villagerIds.length > 0 && (
+        <ul className="here-list" aria-label="Who is here">
+          {loc.villagerIds.map((id) => {
+            const v = findVillager(id);
+            return v ? <li key={id}><strong>{v.name}</strong>, {v.role}</li> : null;
+          })}
+        </ul>
+      )}
+      <BagSection locationId={loc.id} />
       {loc.primaryAction ? (
         <Link className="btn btn--primary" to={loc.primaryAction.to}>{loc.primaryAction.label}</Link>
       ) : (

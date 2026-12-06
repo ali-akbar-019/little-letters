@@ -1,26 +1,28 @@
 import { useSyncExternalStore } from 'react';
-import type { Flags } from './story';
+import type { StoryState } from './story';
 
-export interface GameState {
+export interface GameState extends StoryState {
   currentLocationId: string;
-  flags: Flags;
+  collectedIds: string[];
 }
 
 // In-memory for now. Phase 5 puts this behind the versioned save service.
-let state: GameState = { currentLocationId: 'post-office', flags: {} };
+let state: GameState = { currentLocationId: 'post-office', flags: {}, letters: {}, collectedIds: [] };
 const listeners = new Set<() => void>();
 
-function commit(next: GameState) {
-  state = next;
-  listeners.forEach((fn) => fn());
+export const getState = () => state;
+
+export function update(fn: (s: GameState) => GameState) {
+  state = fn(state);
+  listeners.forEach((cb) => cb());
 }
 
 export function visitLocation(id: string) {
-  if (state.currentLocationId !== id) commit({ ...state, currentLocationId: id });
+  if (state.currentLocationId !== id) update((s) => ({ ...s, currentLocationId: id }));
 }
 
 export function setFlag(flag: string, value = true) {
-  if (state.flags[flag] !== value) commit({ ...state, flags: { ...state.flags, [flag]: value } });
+  if (state.flags[flag] !== value) update((s) => ({ ...s, flags: { ...s.flags, [flag]: value } }));
 }
 
 export function useGame(): GameState {

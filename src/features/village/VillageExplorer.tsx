@@ -8,11 +8,12 @@ import { Lock } from './Lock';
 import './village.css';
 
 export function VillageExplorer() {
-  const { currentLocationId, flags } = useGame();
+  const game = useGame();
+  const { currentLocationId } = game;
   const [notice, setNotice] = useState('');
 
   const state = (l: Location) => ({
-    open: isUnlocked(l.unlock, flags),
+    open: isUnlocked(l.unlock, game),
     here: l.id === currentLocationId,
   });
   const explain = (l: Location) => setNotice(`${l.name} isn't open yet. ${l.lockedHint}`);
