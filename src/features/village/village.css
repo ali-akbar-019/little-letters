@@ -46,3 +46,5 @@
 }
 .here-list { list-style: none; padding: 0; margin: 0 0 var(--s5); display: flex; gap: var(--s3); flex-wrap: wrap; }
 .here-list li { background: var(--paper-light); padding: var(--s1) var(--s3); border-radius: var(--r-sm); box-shadow: var(--shadow-paper); }
+.here-list a { color: var(--ink); text-decoration: none; }
+.here-list a:hover { text-decoration: underline; }

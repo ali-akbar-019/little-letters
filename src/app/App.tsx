@@ -6,6 +6,7 @@ import { LocationPage } from '../pages/LocationPage';
 import { PostOfficePage } from '../pages/PostOfficePage';
 import { JournalPage } from '../pages/JournalPage';
 import { KeepsakesPage } from '../pages/KeepsakesPage';
+import { VillagerPage } from '../pages/VillagerPage';
 import { SettingsPage } from '../pages/SettingsPage';
 
 export function App() {
@@ -18,6 +19,7 @@ export function App() {
           <Route path="/village/:locationId" element={<LocationPage />} />
           <Route path="/post-office" element={<PostOfficePage />} />
           <Route path="/journal" element={<JournalPage />} />
+          <Route path="/villagers/:villagerId" element={<VillagerPage />} />
           <Route path="/keepsakes" element={<KeepsakesPage />} />
           <Route path="/settings" element={<SettingsPage />} />
         </Route>

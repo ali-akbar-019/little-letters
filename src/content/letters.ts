@@ -62,6 +62,143 @@ export const LETTERS: Letter[] = [
     rewardId: 'marble',
     setsFlags: ['bookshop-open'],
   },
+  {
+    id: 'l03-ask-nicely',
+    senderId: 'pip', recipientId: 'wren', destinationLocationId: 'bookshop',
+    subject: 'I was told to ask nicely',
+    preview: 'I am writing to ask, nicely, as instructed by a door, whether you have a green tin…',
+    body: [
+      'Dear Wren,',
+      'I am writing to ask, nicely, as instructed by a door, whether you happen to have a green tin. Marisol is very worried and is baking out of sorrow, which is good for me and bad for her.',
+      'I have not told her I saw you. Probably.',
+    ],
+    sign: 'Pip',
+    unlock: { kind: 'delivered', letterId: 'l02-the-tin' },
+    response: {
+      speakerId: 'wren',
+      lines: [
+        'Oh. Oh no. Is that how it looks?',
+        'I borrowed it. I swear I was going to bring it back. There was a letter pressed behind the lining of the lid, addressed to the post office and never posted. It is very old.',
+        'I could not decide whether it was mine to read, or hers, or nobody’s, so I kept it safe. Would you take a note to Elias for me? It is addressed to his counter.',
+      ],
+    },
+    rewardId: 'old-postcard',
+  },
+  {
+    id: 'l04-behind-the-lid',
+    senderId: 'wren', recipientId: 'elias', destinationLocationId: 'post-office',
+    subject: 'Found behind a recipe tin lid',
+    preview: 'A letter has turned up that I think belongs to your counter. I did not open it…',
+    body: [
+      'Dear Elias,',
+      'A letter has turned up that I think belongs to your counter. It is yellow with age and addressed only to “The Postmaster”. I did not open it.',
+      'I would like you to know that, because I am the sort of person who very nearly did.',
+    ],
+    sign: 'Wren',
+    unlock: { kind: 'delivered', letterId: 'l03-ask-nicely' },
+    response: {
+      speakerId: 'elias',
+      lines: [
+        'That is Odile’s hand. I would know that loop on her O anywhere.',
+        'She asked me once whether I ever tired of carrying other people’s words. I said never. I think this is what she meant to answer.',
+        'I shall read it later. Properly, with tea. And I shall tell Marisol myself, if you would carry something to her for me.',
+      ],
+    },
+    rewardId: 'green-ribbon',
+  },
+  {
+    id: 'l05-odiles-letter',
+    senderId: 'elias', recipientId: 'marisol', destinationLocationId: 'bakery',
+    subject: 'Your grandmother’s last letter',
+    preview: 'The tin is safe, and it will be home by evening. Inside its lid was a letter…',
+    body: [
+      'Dear Marisol,',
+      'The tin is safe with Wren, and it will be home by evening. Inside its lid was a letter your grandmother wrote to me and never sent. I will not tell you what it says. It is mine to keep, and the answer is mine to give.',
+      'I enclose the key she left with it. It opens nothing I know of, which seems very like her.',
+    ],
+    sign: 'Elias',
+    unlock: { kind: 'delivered', letterId: 'l04-behind-the-lid' },
+    response: {
+      speakerId: 'marisol',
+      lines: [
+        'Oh, Elias.',
+        'She always said the tin kept things warm. I thought she meant the recipes.',
+        'Keep the key with the post office. Who else is going to find what it opens?',
+        'And Tobias has not been in for bread since the bridge broke. The river path is open now, if you would take him a loaf.',
+      ],
+    },
+    rewardId: 'brass-key',
+    setsFlags: ['riverside-open', 'arc1-complete'],
+  },
+  {
+    id: 'l06-bread-and-a-hint',
+    senderId: 'marisol', recipientId: 'tobias', destinationLocationId: 'riverside',
+    subject: 'Bread, and a hint',
+    preview: 'You owe nobody an apology for the bridge. The storm is not receiving visitors…',
+    body: [
+      'Dear Tobias,',
+      'You owe nobody an apology for the bridge. It was the storm’s fault, and the storm is not receiving visitors.',
+      'Here is a loaf, still warm when it left me. Eat it before you start talking about the weather.',
+    ],
+    sign: 'Marisol',
+    unlock: { kind: 'delivered', letterId: 'l05-odiles-letter' },
+    response: {
+      speakerId: 'tobias',
+      lines: [
+        'Rain is likely. Bread is good.',
+        '…That is the longest thing I have said all week. Thank you.',
+        'I found this in the reeds after the storm. Fits no lock I own, but it winds something. A clock, maybe. A box.',
+        'Give it to someone who reads. They will know what it is.',
+      ],
+    },
+    rewardId: 'winding-key',
+  },
+  {
+    id: 'l07-reeds',
+    senderId: 'tobias', recipientId: 'wren', destinationLocationId: 'bookshop',
+    subject: 'A question about reeds',
+    preview: 'I found a key in the reeds. Small, three holes, the kind that winds things…',
+    body: [
+      'Dear Wren,',
+      'I found a key in the reeds. Small, three holes, the kind that winds things. I do not read much. You do. If a book anywhere says what it belongs to, I would take it as a kindness.',
+      'The shell is for you. It was on the same sandbank, and shells are not usually from here.',
+    ],
+    sign: 'Tobias',
+    unlock: { kind: 'delivered', letterId: 'l06-bread-and-a-hint' },
+    response: {
+      speakerId: 'wren',
+      lines: [
+        'A winding key, and a shell that crossed the whole country. The river has been busy.',
+        'There is a footnote in the old village ledger. The first postmaster had a music box that played whenever the last letter of the day was delivered. It was lost, they say, in the flood.',
+        'But it cannot be lost if the key is here. I would bet it is still in the post office. Would you take this on to Elias? He tidies. He may have tidied it.',
+      ],
+    },
+    rewardId: 'sea-shell',
+  },
+  {
+    id: 'l08-last-letter',
+    senderId: 'wren', recipientId: 'elias', destinationLocationId: 'post-office',
+    subject: 'The last letter of the day',
+    preview: 'I think the pigeonhole nobody uses, the one with the broken latch, is not a pigeonhole…',
+    body: [
+      'Dear Elias,',
+      'I think the pigeonhole nobody uses, the one with the broken latch, is not a pigeonhole. I think the footnote in the old ledger means a small box with a bird on top.',
+      'Tobias has the key that winds it. Odile’s brass key, I suspect, opens it. You, I suspect, have the box.',
+    ],
+    sign: 'Wren',
+    unlock: { kind: 'delivered', letterId: 'l07-reeds' },
+    response: {
+      speakerId: 'elias',
+      lines: [
+        '…The pigeonhole with the broken latch. I have been leaving umbrellas in it for thirty years.',
+        'There is a small click, and then a thin, bright tune fills the post office, a little out of tune with age.',
+        'Odile used to hum this at the counter. I always thought she made it up.',
+        'Thank you, postmaster. It is a good post office. It was always going to be, with you in it.',
+      ],
+    },
+    rewardId: 'wooden-bird',
+    setsFlags: ['arc2-complete', 'story-complete'],
+  },
 ];
 
 export const findLetter = (id: string) => LETTERS.find((l) => l.id === id);

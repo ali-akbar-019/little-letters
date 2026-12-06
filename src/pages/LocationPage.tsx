@@ -50,7 +50,7 @@ export function LocationPage() {
         <ul className="here-list" aria-label="Who is here">
           {loc.villagerIds.map((id) => {
             const v = findVillager(id);
-            return v ? <li key={id}><strong>{v.name}</strong>, {v.role}</li> : null;
+            return v ? <li key={id}><Link to={`/villagers/${v.id}`}><strong>{v.name}</strong>, {v.role}</Link></li> : null;
           })}
         </ul>
       )}

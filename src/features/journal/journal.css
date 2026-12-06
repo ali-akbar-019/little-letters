@@ -1,0 +1,28 @@
+.profile { display: grid; grid-template-columns: 220px 1fr; gap: var(--s6); align-items: start; margin-bottom: var(--s6); }
+.profile__portrait { width: 220px; height: 220px; object-fit: cover; object-position: top; border-radius: var(--r-lg); background: var(--paper-light); box-shadow: var(--shadow-paper); }
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s2); padding: 0; margin: 0 0 var(--s4); }
+.tags li { background: var(--sage); padding: 2px var(--s3); border-radius: var(--r-sm); font-weight: 700; font-size: 0.875rem; }
+.profile__home a { color: var(--terracotta-deep); font-weight: 700; }
+.talk h2 { font-size: 1.25rem; }
+.dialogue--box { align-items: flex-start; }
+.dialogue--box .dialogue__main { display: grid; gap: var(--s2); justify-items: start; }
+
+.tabs { display: flex; gap: var(--s2); margin-bottom: var(--s4); }
+.tabs__tab { font: 700 1rem var(--font-body); padding: var(--s2) var(--s5); min-height: 44px; border: 0; border-radius: var(--r-md); background: var(--paper-light); color: var(--ink); cursor: pointer; box-shadow: var(--shadow-paper); }
+.tabs__tab[aria-selected='true'] { background: var(--butter); }
+.tabpanel { outline: none; }
+.tabpanel:focus-visible { outline: 3px solid var(--dusty-blue); outline-offset: 4px; }
+.arcs, .cast, .archive { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s4); }
+.arcs h2 { font-size: 1.375rem; }
+.arcs__progress { font-weight: 700; color: var(--terracotta-deep); margin: 0; }
+.cast { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.cast__card { display: flex; align-items: center; gap: var(--s4); padding: var(--s3); background: var(--paper-light); border-radius: var(--r-md); box-shadow: var(--shadow-paper); color: var(--ink); text-decoration: none; }
+.cast__face { width: 64px; height: 64px; object-fit: cover; object-position: top; border-radius: 50%; }
+.archive summary { cursor: pointer; }
+.archive__route { color: var(--muted-ink); font-size: 0.875rem; margin-left: var(--s2); }
+.archive h3 { font-size: 1.0625rem; margin-top: var(--s4); }
+
+@media (max-width: 600px) {
+  .profile { grid-template-columns: 1fr; }
+  .profile__portrait { width: 160px; height: 160px; }
+}

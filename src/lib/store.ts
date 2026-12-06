@@ -7,10 +7,15 @@ export interface GameState extends StoryState {
 }
 
 // In-memory for now. Phase 5 puts this behind the versioned save service.
-let state: GameState = { currentLocationId: 'post-office', flags: {}, letters: {}, collectedIds: [] };
+const initialState = (): GameState => ({ currentLocationId: 'post-office', flags: {}, letters: {}, collectedIds: [] });
+let state: GameState = initialState();
 const listeners = new Set<() => void>();
 
 export const getState = () => state;
+
+export function resetState() {
+  update(() => initialState());
+}
 
 export function update(fn: (s: GameState) => GameState) {
   state = fn(state);

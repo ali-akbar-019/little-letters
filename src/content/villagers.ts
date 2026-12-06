@@ -41,4 +41,4 @@ export const VILLAGERS: Villager[] = [
   },
 ];
 
-export const findVillager = (id: string) => VILLAGERS.find((v) => v.id === id);
+export const findVillager = (id: string | undefined) => VILLAGERS.find((v) => v.id === id);
