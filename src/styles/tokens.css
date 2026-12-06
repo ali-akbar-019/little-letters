@@ -1,0 +1,26 @@
+:root {
+  --paper: #F5EBDD;
+  --paper-light: #FFF9F0;
+  --ink: #34352F;
+  --muted-ink: #5F5E54;
+  --terracotta: #B96F55;
+  --terracotta-deep: #9A5740;
+  --dusty-blue: #7895A3;
+  --butter: #E6C879;
+  --sage: #9BA78A;
+  --wood: #8A654B;
+  --line: #D9CBB8;
+  --success: #71866B;
+  --error: #A65348;
+
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-body: 'Nunito Sans Variable', system-ui, sans-serif;
+
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
+  --r-sm: 4px; --r-md: 8px; --r-lg: 14px;
+
+  --shadow-paper: 0 1px 2px rgb(52 53 47 / 0.10), 0 6px 16px rgb(138 101 75 / 0.12);
+  --dur: 180ms;
+  --topbar-h: 60px;
+  --bottombar-h: 64px;
+}
