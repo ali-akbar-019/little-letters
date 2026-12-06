@@ -1,0 +1,9 @@
+{
+  "note": "Sliced from the supplied sheets. Names for villagers/keepsakes are working titles; rename freely.",
+  "backgrounds": ["village-map","post-office-interior","title-village","town-square","bakery-exterior","bookshop-interior","riverside","journal-paper"],
+  "characters": {"elias":"portrait (grey-haired, cardigan)","marisol":"portrait (baker)","wren":"portrait (scarf, glasses)","tobias":"portrait (hat, vest)","pip":"portrait (child, satchel)","postmaster":"full-body guide"},
+  "collectibles": ["pressed-flower","brass-key","sea-shell","wooden-bird","old-postcard","marble","green-ribbon","winding-key"],
+  "props": ["prop-01 sealed envelope","prop-02 letter","prop-03 blank postcard","prop-04 stamp","prop-05 letter opener","prop-06 ink and quill","prop-07 bundled mail","prop-08 sorting tray"],
+  "hotspots_pct_of_village_map": {"post-office":[50,52],"bakery":[15,40],"bookshop":[30,30],"town-square":[67,63],"riverside":[75,33]},
+  "not_yet_used": ["location-icons.jpg","ambient-details.jpg (small icon rows; will be redrawn as SVG)"]
+}
