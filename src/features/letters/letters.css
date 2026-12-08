@@ -64,3 +64,6 @@
   .desk:not(.desk--reading) .desk__reader { display: none; }
   .reader__back { display: inline-block; }
 }
+.desk-shelf { list-style: none; margin: 0 0 var(--s5); padding: var(--s3) var(--s4); display: flex; gap: var(--s5); flex-wrap: wrap; background: var(--wood); border-radius: var(--r-md); box-shadow: var(--shadow-paper); }
+.desk-shelf li { display: grid; justify-items: center; gap: var(--s1); color: var(--paper-light); font: 600 0.8125rem var(--font-body); }
+.desk-shelf__img { width: 64px; height: 56px; object-fit: contain; }

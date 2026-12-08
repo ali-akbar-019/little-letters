@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react';
 
 export interface Settings {
   reducedMotion: boolean;
+  sound: boolean;
 }
 
 const KEY = 'little-letters:settings';
@@ -13,12 +14,13 @@ function load(): Settings {
     const raw = localStorage.getItem(KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (typeof parsed?.reducedMotion === 'boolean') return { reducedMotion: parsed.reducedMotion };
+      if (typeof parsed?.reducedMotion === 'boolean')
+        return { reducedMotion: parsed.reducedMotion, sound: parsed.sound === true };
     }
   } catch {
     /* storage unavailable or corrupt: fall back to system preference */
   }
-  return { reducedMotion: systemPrefersReduced() };
+  return { reducedMotion: systemPrefersReduced(), sound: false };
 }
 
 let state = load();

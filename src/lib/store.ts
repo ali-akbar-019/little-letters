@@ -8,12 +8,13 @@ import type { StoryState } from './story';
 export interface GameState extends StoryState {
   currentLocationId: string;
   collectedIds: string[];
+  displayedIds: string[];
 }
 
 export type SaveStatus = 'none' | 'saved' | 'corrupt' | 'unavailable';
 export interface SaveInfo { status: SaveStatus; updatedAt: string | null }
 
-const initialState = (): GameState => ({ currentLocationId: 'post-office', flags: {}, letters: {}, collectedIds: [] });
+const initialState = (): GameState => ({ currentLocationId: 'post-office', flags: {}, letters: {}, collectedIds: [], displayedIds: [] });
 
 const boot = readStoredSave();
 let state: GameState = boot.kind === 'ok' ? toGameState(boot.save) : initialState();

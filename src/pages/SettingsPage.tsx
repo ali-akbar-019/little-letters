@@ -8,7 +8,7 @@ import '../features/save/save.css';
 const when = (iso: string) => new Date(iso).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
 
 export function SettingsPage() {
-  const { reducedMotion } = useSettings();
+  const { reducedMotion, sound } = useSettings();
   const save = useSaveInfo();
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
@@ -70,6 +70,17 @@ export function SettingsPage() {
             <span>
               <strong>Reduce motion</strong>
               <small>Turns off transitions and animations. Starts from your device setting.</small>
+            </span>
+          </label>
+        </section>
+
+        <section className="card" aria-labelledby="sound-h">
+          <h2 id="sound-h">Sound</h2>
+          <label className="switch">
+            <input type="checkbox" checked={sound} onChange={(e) => setSettings({ sound: e.target.checked })} />
+            <span>
+              <strong>Ambient sound</strong>
+              <small>A soft breeze and the occasional chime. Off unless you turn it on.</small>
             </span>
           </label>
         </section>

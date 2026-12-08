@@ -8,6 +8,7 @@ const state: GameState = {
   flags: { 'bookshop-open': true },
   letters: { 'l01-welcome': 'delivered', 'l02-the-tin': 'ready' },
   collectedIds: ['pressed-flower'],
+  displayedIds: ['pressed-flower'],
 };
 const save = () => fromGameState(state, '2026-01-01T00:00:00.000Z', { reducedMotion: true }, new Date('2026-01-02T00:00:00.000Z'));
 const text = (patch: Record<string, unknown> = {}) => JSON.stringify({ ...save(), ...patch });
@@ -54,6 +55,14 @@ describe('save service', () => {
       expect(toGameState(r.save).letters).toEqual({ 'l01-welcome': 'delivered', 'l02-the-tin': 'ready' });
       expect(r.save.collectedItemIds).toEqual(['marble']);
     }
+  });
+  it('accepts older saves without a display shelf and trims an oversized one', () => {
+    const old = { ...save() } as Record<string, unknown>;
+    delete old.displayedItemIds;
+    const r1 = parseSave(JSON.stringify(old));
+    expect(r1.ok && r1.save.displayedItemIds).toEqual([]);
+    const r2 = parseSave(text({ collectedItemIds: ['marble', 'pressed-flower', 'brass-key', 'sea-shell'], displayedItemIds: ['marble', 'pressed-flower', 'brass-key', 'sea-shell', 'wooden-bird'] }));
+    expect(r2.ok && r2.save.displayedItemIds).toEqual(['marble', 'pressed-flower', 'brass-key']);
   });
   it('does not execute or keep imported content as code', () => {
     const r = parseSave(text({ extra: '<script>alert(1)</script>' }));

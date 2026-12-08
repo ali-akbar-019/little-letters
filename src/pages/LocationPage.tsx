@@ -25,7 +25,7 @@ export function LocationPage() {
     return (
       <div className="page">
         {back}
-        <EmptyState title="That place isn't on the map" message="Head back to the village and pick somewhere from the list." />
+        <EmptyState asPage title="That place isn’t on the map" message="Head back to the village and pick somewhere from the list." />
       </div>
     );
   }
@@ -34,6 +34,7 @@ export function LocationPage() {
       <div className="page">
         {back}
         <EmptyState
+          asPage
           title={`${loc.name} is not open yet`}
           message={`This place is not open yet. Keep exploring the village and its letters. ${loc.lockedHint}`}
         />

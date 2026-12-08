@@ -3,14 +3,24 @@ import { SceneImage } from '../../components/SceneImage';
 import { COLLECTIBLES } from '../../content/collectibles';
 import { LETTERS } from '../../content/letters';
 import { findVillager } from '../../content/villagers';
-import { useGame } from '../../lib/store';
+import { update, useGame } from '../../lib/store';
+import { toggleDisplayed } from './display';
 import './keepsakes.css';
 
 export function Shelf() {
-  const { collectedIds } = useGame();
+  const { collectedIds, displayedIds } = useGame();
+  const [note, setNote] = useState('');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const selected = COLLECTIBLES.find((c) => c.id === selectedId && collectedIds.includes(c.id));
   const source = selected && LETTERS.find((l) => l.rewardId === selected.id);
+
+  const toggle = (id: string) => {
+    const r = toggleDisplayed(displayedIds, collectedIds, id);
+    if (r.ok) {
+      update((st) => ({ ...st, displayedIds: r.ids }));
+      setNote(r.ids.includes(id) ? 'Added to the post office shelf.' : 'Taken down from the shelf.');
+    } else setNote(r.reason);
+  };
 
   return (
     <>
@@ -41,6 +51,10 @@ export function Shelf() {
           <div>
             <h2 id="keepsake-h">{selected.name}</h2>
             <p>{selected.description}</p>
+            <button type="button" className="btn" onClick={() => toggle(selected.id)}>
+              {displayedIds.includes(selected.id) ? 'Take down from the post office shelf' : 'Display at the post office'}
+            </button>
+            <p className="notice notice--ok" role="status">{note}</p>
             {source && <p className="save-meta">Came with “{source.subject}”, a reply from {findVillager(source.response.speakerId)?.name}.</p>}
           </div>
         </section>

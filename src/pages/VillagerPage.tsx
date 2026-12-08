@@ -19,7 +19,7 @@ export function VillagerPage() {
     return (
       <div className="page">
         <Link className="back-link" to="/journal">← Back to the journal</Link>
-        <EmptyState title="Nobody by that name lives here" message="Try the character notes in your journal." />
+        <EmptyState asPage title="Nobody by that name lives here" message="Try the character notes in your journal." />
       </div>
     );
   }

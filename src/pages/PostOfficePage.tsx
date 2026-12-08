@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { EmptyState } from '../components/EmptyState';
 import { SceneImage } from '../components/SceneImage';
+import { COLLECTIBLES } from '../content/collectibles';
 import { LETTERS } from '../content/letters';
 import { LetterCard } from '../features/letters/LetterCard';
 import { LetterReader } from '../features/letters/LetterReader';
@@ -11,6 +12,9 @@ import '../features/letters/letters.css';
 export function PostOfficePage() {
   const game = useGame();
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  useEffect(() => {
+    if (selectedId) window.scrollTo(0, 0);
+  }, [selectedId]);
   const items = visibleLetters(LETTERS, game);
   const selected = items.find((i) => i.letter.id === selectedId);
   const groups = [
@@ -28,6 +32,19 @@ export function PostOfficePage() {
         className="banner banner--short"
         eager
       />
+      {game.displayedIds.length > 0 && (
+        <ul className="desk-shelf" aria-label="Keepsakes on your shelf">
+          {game.displayedIds.map((id) => {
+            const c = COLLECTIBLES.find((x) => x.id === id);
+            return c ? (
+              <li key={id}>
+                <SceneImage src={c.assetSrc} alt="" decorative className="desk-shelf__img" />
+                <span>{c.name}</span>
+              </li>
+            ) : null;
+          })}
+        </ul>
+      )}
       {items.length === 0 ? (
         <EmptyState
           title="The post office is quiet for now"

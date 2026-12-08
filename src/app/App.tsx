@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Shell } from './Shell';
 import { TitlePage } from '../pages/TitlePage';
@@ -8,8 +9,16 @@ import { JournalPage } from '../pages/JournalPage';
 import { KeepsakesPage } from '../pages/KeepsakesPage';
 import { VillagerPage } from '../pages/VillagerPage';
 import { SettingsPage } from '../pages/SettingsPage';
+import { startAmbient, stopAmbient } from '../lib/ambient';
+import { useSettings } from '../lib/settings';
 
 export function App() {
+  const { sound } = useSettings();
+  useEffect(() => {
+    if (sound) startAmbient();
+    else stopAmbient();
+  }, [sound]);
+
   return (
     <HashRouter>
       <Routes>

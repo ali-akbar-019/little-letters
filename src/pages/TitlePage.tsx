@@ -24,7 +24,7 @@ export function TitlePage() {
   };
 
   return (
-    <div className="title-screen">
+    <main className="title-screen">
       <SceneImage
         src="backgrounds/title-village.webp"
         alt="A small illustrated village with a post office at its heart"
@@ -67,6 +67,6 @@ export function TitlePage() {
           </div>
         </Modal>
       )}
-    </div>
+    </main>
   );
 }

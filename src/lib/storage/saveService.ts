@@ -8,6 +8,7 @@ export const SAVE_KEY = 'little-letters:save';
 export const BACKUP_KEY = 'little-letters:save-backup';
 export const MAX_SAVE_BYTES = 256 * 1024;
 export const CURRENT_VERSION = 1;
+export const MAX_DISPLAYED = 3;
 
 export interface SaveSettings { reducedMotion: boolean }
 
@@ -21,6 +22,7 @@ export interface SaveFile {
   storyFlags: Record<string, boolean>;
   unlockedLocationIds: string[];
   collectedItemIds: string[];
+  displayedItemIds: string[];
   settings: SaveSettings;
 }
 
@@ -40,6 +42,7 @@ export function fromGameState(state: GameState, createdAt: string, settings: Sav
     storyFlags: { ...state.flags },
     unlockedLocationIds: LOCATIONS.filter((l) => isUnlocked(l.unlock, state)).map((l) => l.id),
     collectedItemIds: [...state.collectedIds],
+    displayedItemIds: [...state.displayedIds],
     settings: { reducedMotion: settings.reducedMotion },
   };
 }
@@ -53,6 +56,7 @@ export function toGameState(save: SaveFile): GameState {
     flags: { ...save.storyFlags },
     letters,
     collectedIds: [...save.collectedItemIds],
+    displayedIds: [...save.displayedItemIds],
   };
 }
 
@@ -90,8 +94,9 @@ export function parseSave(text: string): ParseResult {
   }
 
   const { createdAt, updatedAt, currentLocationId, deliveredLetterIds, readyLetterIds, storyFlags, collectedItemIds, settings } = data;
+  const displayedItemIds = data.displayedItemIds ?? []; // added after 0.1.0 drafts, so optional
   if (!isDate(createdAt) || !isDate(updatedAt) || typeof currentLocationId !== 'string') return fail(INVALID);
-  if (!isStrings(deliveredLetterIds) || !isStrings(readyLetterIds) || !isStrings(collectedItemIds)) return fail(INVALID);
+  if (!isStrings(deliveredLetterIds) || !isStrings(readyLetterIds) || !isStrings(collectedItemIds) || !isStrings(displayedItemIds)) return fail(INVALID);
   if (!isObj(storyFlags) || !Object.values(storyFlags).every((v) => typeof v === 'boolean')) return fail(INVALID);
   if (!isObj(settings) || typeof settings.reducedMotion !== 'boolean') return fail(INVALID);
 
@@ -110,6 +115,7 @@ export function parseSave(text: string): ParseResult {
   const delivered = keep(deliveredLetterIds, KNOWN_LETTERS);
   const ready = keep(readyLetterIds, KNOWN_LETTERS).filter((id) => !delivered.includes(id));
   const collected = keep(collectedItemIds, KNOWN_ITEMS);
+  const displayed = keep(displayedItemIds, KNOWN_ITEMS).filter((id) => collected.includes(id)).slice(0, MAX_DISPLAYED);
   return {
     ok: true,
     dropped,
@@ -123,6 +129,7 @@ export function parseSave(text: string): ParseResult {
       storyFlags: flags,
       unlockedLocationIds: [],
       collectedItemIds: collected,
+      displayedItemIds: displayed,
       settings: { reducedMotion: settings.reducedMotion },
     },
   };
