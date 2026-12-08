@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { SceneImage } from '../../components/SceneImage';
+import { LETTERS } from '../../content/letters';
 import { LOCATIONS, type Location } from '../../content/locations';
+import { pendingAt } from '../letters/status';
 import { useGame } from '../../lib/store';
 import { isUnlocked } from '../../lib/story';
 import { Lock } from './Lock';
@@ -29,6 +31,7 @@ export function VillageExplorer() {
         />
         {LOCATIONS.map((l) => {
           const { open, here } = state(l);
+          const pending = pendingAt(l.id, LETTERS, game);
           const style = { left: `${l.hotspot.x}%`, top: `${l.hotspot.y}%` };
           const body = (
             <>
@@ -37,6 +40,7 @@ export function VillageExplorer() {
                 {l.name}
                 {!open && <span className="sr-only">, locked</span>}
                 {here && <span className="sr-only">, you are here</span>}
+                {pending && <span className="sr-only">{pending === 'pickup' ? ', a new letter is waiting' : ', you have a letter to deliver here'}</span>}
               </span>
             </>
           );
@@ -44,7 +48,7 @@ export function VillageExplorer() {
             <Link
               key={l.id}
               to={`/village/${l.id}`}
-              className={`hotspot${here ? ' hotspot--here' : ''}`}
+              className={`hotspot${here ? ' hotspot--here' : ''}${pending ? ' hotspot--mail' : ''}`}
               style={style}
               aria-current={here ? 'location' : undefined}
             >
@@ -71,12 +75,14 @@ export function VillageExplorer() {
       <ul className="place-list">
         {LOCATIONS.map((l) => {
           const { open, here } = state(l);
+          const pending = pendingAt(l.id, LETTERS, game);
           const inner = (
             <>
               <span className="place__name">
                 {!open && <Lock />} {l.name}
                 {here && <span className="place__tag">You are here</span>}
                 {!open && <span className="place__tag place__tag--locked">Locked</span>}
+                {pending && <span className="place__tag place__tag--mail">{pending === 'pickup' ? 'New letter waiting' : 'Letter to deliver'}</span>}
               </span>
               <span className="place__desc">{open ? l.description : l.lockedHint}</span>
             </>

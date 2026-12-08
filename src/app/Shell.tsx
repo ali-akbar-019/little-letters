@@ -1,5 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
+import { LETTERS } from '../content/letters';
+import { waitingCount } from '../features/letters/status';
+import { useGame } from '../lib/store';
 import { findLocation } from '../content/locations';
 import { findVillager } from '../content/villagers';
 import { SaveWarning } from '../features/save/SaveWarning';
@@ -15,6 +18,8 @@ export const PRIMARY_NAV = [
 
 export function Shell() {
   const { pathname } = useLocation();
+  const game = useGame();
+  const waiting = waitingCount(LETTERS, game);
   const main = useRef<HTMLElement>(null);
   const first = useRef(true);
 
@@ -40,7 +45,15 @@ export function Shell() {
         </NavLink>
         <nav className="nav" aria-label="Primary">
           {PRIMARY_NAV.map((n) => (
-            <NavLink key={n.to} to={n.to}>{n.label}</NavLink>
+            <NavLink key={n.to} to={n.to}>
+              {n.label}
+              {n.to === '/post-office' && waiting > 0 && (
+                <>
+                  <span className="dot" aria-hidden="true" />
+                  <span className="sr-only">, new letter waiting</span>
+                </>
+              )}
+            </NavLink>
           ))}
         </nav>
       </header>

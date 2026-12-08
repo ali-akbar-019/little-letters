@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- Subtle new-letter indicators: a dot on the Post Office tab and a marker on the map and place list when a letter is waiting or ready to hand over
+
 ## 0.1.1
 
 - Stamp collection: one postage stamp per villager, earned by delivering them a first letter

@@ -82,3 +82,7 @@ main { outline: none; padding: var(--s6) var(--s5) var(--s8); }
 [data-motion='reduced'] *, [data-motion='reduced'] *::before, [data-motion='reduced'] *::after {
   animation: none !important; transition: none !important; scroll-behavior: auto !important;
 }
+
+.dot { display: inline-block; width: 9px; height: 9px; margin-left: 6px; border-radius: 50%; background: var(--terracotta-deep); vertical-align: middle; }
+@media (max-width: 600px) { .nav a { position: relative; } .dot { position: absolute; top: 6px; right: 14%; margin: 0; } }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

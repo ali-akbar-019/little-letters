@@ -20,3 +20,16 @@ export const STATUS_LABEL: Record<DeskStatus, string> = {
   ready: 'In your bag',
   delivered: 'Delivered',
 };
+
+export type Pending = 'pickup' | 'deliver' | null;
+
+/** What is waiting for the player at a place: a letter to collect (post office) or one to hand over. */
+export function pendingAt(locationId: string, all: Letter[], state: StoryState): Pending {
+  const items = visibleLetters(all, state);
+  if (items.some((i) => i.status === 'ready' && i.letter.destinationLocationId === locationId)) return 'deliver';
+  if (locationId === 'post-office' && items.some((i) => i.status === 'waiting')) return 'pickup';
+  return null;
+}
+
+export const waitingCount = (all: Letter[], state: StoryState) =>
+  visibleLetters(all, state).filter((i) => i.status === 'waiting').length;

@@ -7,7 +7,7 @@ A cozy, offline-first web game about running a tiny village post office. Read le
 ## Features
 
 - An illustrated village map with keyboard-accessible hotspots and a matching list of places
-- A post office desk: read letters, take them, deliver them to the right person at the right place
+- A post office desk: read letters, take them, deliver them to the right person at the right place, with a quiet marker when a letter is waiting
 - Five villagers with their own profiles and conversations that change as the story moves
 - Eight letters in two connected story arcs, each with a reply and a keepsake
 - A story journal (stories, characters, archive of delivered letters)
