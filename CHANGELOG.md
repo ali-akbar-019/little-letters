@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Stamp collection: one postage stamp per villager, earned by delivering them a first letter
+
 ## 0.1.0
 
 First complete version.

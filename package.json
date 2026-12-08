@@ -2,7 +2,7 @@
   "name": "little-letters",
   "description": "Small letters. Big little stories. A cozy village post office game.",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "license": "MIT",
   "scripts": {

@@ -11,7 +11,7 @@ A cozy, offline-first web game about running a tiny village post office. Read le
 - Five villagers with their own profiles and conversations that change as the story moves
 - Eight letters in two connected story arcs, each with a reply and a keepsake
 - A story journal (stories, characters, archive of delivered letters)
-- A keepsake shelf, with up to three keepsakes displayable on the post office shelf
+- A collection shelf: eight keepsakes, plus a postage stamp for each villager you deliver to. Up to three keepsakes can be displayed on the post office shelf
 - Automatic local saving, plus export, import and reset
 - Reduced-motion support and an optional ambient sound toggle (off by default)
 - Responsive layout (top bar on desktop, bottom bar on phones)
@@ -74,8 +74,8 @@ Story content lives in `src/content/` as plain data. `npm test` checks that ever
 
 ## Known limitations
 
-- The source illustration sheets had a fake checkerboard baked in instead of real transparency. Sprites were cleaned automatically, and a few have faint edge speckle. Regenerating them with true transparency would fix that.
-- The stamp collection mentioned in the spec is not built. Only keepsakes are collectible.
+- The source illustration sheets had a fake checkerboard baked in instead of real transparency. Sprites were cleaned automatically, and a few (mainly the marble and shell) keep a faint grey fringe. Regenerating them with true transparency would fix that.
+- Stamps are drawn in code from the villager portraits, not from dedicated stamp illustrations.
 - Ambient sound has not been tuned by ear.
 - English only. Urdu and Roman Urdu are planned but not started.
 

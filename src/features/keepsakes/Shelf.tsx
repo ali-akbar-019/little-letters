@@ -2,13 +2,17 @@ import { useState } from 'react';
 import { SceneImage } from '../../components/SceneImage';
 import { COLLECTIBLES } from '../../content/collectibles';
 import { LETTERS } from '../../content/letters';
-import { findVillager } from '../../content/villagers';
+import { VILLAGERS, findVillager } from '../../content/villagers';
+import { StampCard } from './StampCard';
+import { earnedStamps } from './stamps';
 import { update, useGame } from '../../lib/store';
 import { toggleDisplayed } from './display';
 import './keepsakes.css';
 
 export function Shelf() {
-  const { collectedIds, displayedIds } = useGame();
+  const game = useGame();
+  const { collectedIds, displayedIds } = game;
+  const stamps = earnedStamps(game);
   const [note, setNote] = useState('');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const selected = COLLECTIBLES.find((c) => c.id === selectedId && collectedIds.includes(c.id));
@@ -24,7 +28,7 @@ export function Shelf() {
 
   return (
     <>
-      <p className="lede" aria-live="polite">{collectedIds.length} of {COLLECTIBLES.length} found</p>
+      <p className="lede" aria-live="polite">{collectedIds.length} of {COLLECTIBLES.length} keepsakes found</p>
       <ul className="shelf">
         {COLLECTIBLES.map((c) => {
           const found = collectedIds.includes(c.id);
@@ -59,6 +63,15 @@ export function Shelf() {
           </div>
         </section>
       )}
+      <section aria-labelledby="stamps-h" className="stamps">
+        <h2 id="stamps-h">Stamps</h2>
+        <p className="lede">{stamps.length} of {VILLAGERS.length} stamps. Deliver a letter to each villager to earn theirs.</p>
+        <ul className="shelf shelf--stamps">
+          {VILLAGERS.map((v) => (
+            <li key={v.id}><StampCard villager={v} found={stamps.includes(v.id)} /></li>
+          ))}
+        </ul>
+      </section>
     </>
   );
 }
