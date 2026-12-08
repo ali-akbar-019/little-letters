@@ -1,0 +1,9 @@
+.save-warning { margin: 0; padding: var(--s3) var(--s5); background: var(--butter); color: var(--ink); font-weight: 600; max-width: none; }
+.title-screen__panel .save-warning { border-radius: var(--r-sm); padding: var(--s3) var(--s4); }
+.btn--danger { background: var(--error); color: var(--paper-light); box-shadow: none; }
+.file-btn { cursor: pointer; }
+.file-btn:focus-within { outline: 3px solid var(--dusty-blue); outline-offset: 3px; }
+.settings-list { display: grid; gap: var(--s5); }
+.save-meta { color: var(--muted-ink); }
+.notice--error { color: var(--error); min-height: 0; }
+.notice--error:empty { display: none; }

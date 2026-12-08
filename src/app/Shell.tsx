@@ -2,6 +2,8 @@ import { useEffect, useRef } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { findLocation } from '../content/locations';
 import { findVillager } from '../content/villagers';
+import { SaveWarning } from '../features/save/SaveWarning';
+import '../features/save/save.css';
 
 export const PRIMARY_NAV = [
   { to: '/village', label: 'Village' },
@@ -42,6 +44,7 @@ export function Shell() {
           ))}
         </nav>
       </header>
+      <SaveWarning />
       <main id="main" ref={main} tabIndex={-1}>
         <Outlet />
       </main>

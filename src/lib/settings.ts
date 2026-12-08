@@ -25,9 +25,12 @@ let state = load();
 const listeners = new Set<() => void>();
 
 function apply() {
+  if (typeof document === 'undefined') return;
   document.documentElement.dataset.motion = state.reducedMotion ? 'reduced' : 'full';
 }
 apply();
+
+export const getSettings = (): Settings => state;
 
 export function setSettings(patch: Partial<Settings>) {
   state = { ...state, ...patch };
