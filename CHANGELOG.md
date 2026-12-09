@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+- Keyboard: after a delivery scene closes, focus moves to the page content instead of jumping to the top of the document
+
 ## 0.1.2
 
 - Subtle new-letter indicators: a dot on the Post Office tab and a marker on the map and place list when a letter is waiting or ready to hand over

@@ -50,7 +50,11 @@ export function BagSection({ locationId }: { locationId: string }) {
           </ul>
         </section>
       )}
-      {scene && <DeliveryScene letter={scene.letter} rewardId={scene.rewardId} onClose={() => setScene(null)} />}
+      {scene && <DeliveryScene letter={scene.letter} rewardId={scene.rewardId} onClose={() => {
+          setScene(null);
+          // The Deliver button is gone, so hand focus to the page content instead of the top of the document.
+          window.setTimeout(() => document.getElementById('main')?.focus({ preventScroll: true }), 0);
+        }} />}
     </>
   );
 }
